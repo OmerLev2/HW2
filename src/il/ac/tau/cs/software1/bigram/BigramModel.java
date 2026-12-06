@@ -118,8 +118,25 @@ return result;
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public int[][] buildCountsArray(String fileName, String[] vocabulary) throws IOException { // Question 2
-        // TODO: implement
-        return null;
+        int n = vocabulary.length;
+int[][] counts = new int[n][n];
+
+BufferedReader reader = new BufferedReader(new FileReader(fileName));
+String line;
+while ((line = reader.readLine()) != null) {
+    String[] tokens = line.trim().split("\\s+");
+    int prev = -1;
+    for (String token : tokens) {
+        String word = normalizeWord(token);
+        int idx = findIndex(vocabulary, word);
+        if (prev != -1 && idx != -1) {
+            counts[prev][idx]++;
+        }
+        prev = idx;
+    }
+}
+reader.close();
+return counts;
     }
 
     /*
