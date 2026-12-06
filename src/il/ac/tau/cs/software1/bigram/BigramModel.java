@@ -207,9 +207,28 @@ mBigramCounts = counts;
      * @pre: each two words in the sentence are separated with a single space
      * @post: if sentence is probable, according to the model, $ret = true, else, $ret = false
      */
-    public boolean isLegalSentence(String sentence) { // Question 5
-        // TODO: implement
+    public boolean isLegalSentence(String sentence) {
+        if (sentence.equals("")) {
+    return true;
+}
+
+String[] words = sentence.split(" ");
+
+if (words.length == 1) {
+    return getWordIndex(words[0]) != -1;
+}
+
+for (int k = 0; k < words.length - 1; k++) {
+    int a = getWordIndex(words[k]);
+    int b = getWordIndex(words[k + 1]);
+    if (a == -1 || b == -1) {
         return false;
+    }
+    if (mBigramCounts[a][b] == 0) {
+        return false;
+    }
+}
+return true;
     }
 
     ///////////////////////////////////////////////////////////////////////////
