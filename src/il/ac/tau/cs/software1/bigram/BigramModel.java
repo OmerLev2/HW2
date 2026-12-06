@@ -168,7 +168,37 @@ countsWriter.close();
      * @pre: fileName is a legal file path
      */
     public void loadModel(String fileName) throws IOException { // Question 4
-        // TODO: implement
+
+BufferedReader vocReader = new BufferedReader(new FileReader(fileName + VOC_FILE_SUFFIX));
+String firstLine = vocReader.readLine();
+int n = Integer.parseInt(firstLine.split(" ")[0]);
+String[] vocabulary = new String[n];
+
+String line;
+while ((line = vocReader.readLine()) != null) {
+    int comma = line.indexOf(',');
+    int index = Integer.parseInt(line.substring(0, comma));
+    String word = line.substring(comma + 1);        
+    vocabulary[index] = word;
+}
+vocReader.close();
+
+
+int[][] counts = new int[n][n];
+BufferedReader countsReader = new BufferedReader(new FileReader(fileName + COUNTS_FILE_SUFFIX));
+while ((line = countsReader.readLine()) != null) {     
+    String[] parts = line.split(":");                 
+    String[] pair = parts[0].split(",");               
+    int i = Integer.parseInt(pair[0]);
+    int j = Integer.parseInt(pair[1]);
+    int count = Integer.parseInt(parts[1]);
+    counts[i][j] = count;
+}
+countsReader.close();
+
+
+mVocabulary = vocabulary;
+mBigramCounts = counts;
     }
 
     /*
